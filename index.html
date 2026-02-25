@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Coffee CEO</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" />
+
+  <!-- App styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-amber-500" style="font-size:24px">coffee</span>
+      <span class="font-bold text-slate-800 text-base tracking-tight">Coffee CEO</span>
+    </div>
+    <div class="flex items-center gap-1">
+      <button id="btn-add-outlet" class="icon-btn" title="Add Outlet">
+        <span class="material-symbols-outlined">add_business</span>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Categories">
+        <span class="material-symbols-outlined">tune</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Dashboard ───────────────────────────────────────────────────────── -->
+  <main id="dashboard" class="pb-28">
+
+    <!-- Month Navigator -->
+    <div class="flex items-center justify-between px-4 pt-4 pb-2">
+      <button id="btn-prev-month" class="icon-btn">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <span id="month-label" class="font-semibold text-slate-600 text-sm"></span>
+      <button id="btn-next-month" class="icon-btn">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- KPI Summary Cards (2 × 2 grid) -->
+    <section class="px-4 mb-5">
+      <div id="summary-cards" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- Construction Outlets -->
+    <section class="px-4 mb-5">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined" style="color:#d97706">construction</span>
+        Under Construction
+      </h2>
+      <div id="construction-list"></div>
+    </section>
+
+    <!-- Live Outlets -->
+    <section class="px-4">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined" style="color:#059669">storefront</span>
+        Live Outlets
+      </h2>
+      <div id="live-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Modal Overlay ───────────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay"></div>
+
+  <!-- ── Bottom Sheet ────────────────────────────────────────────────────── -->
+  <div id="modal-sheet" class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="modal-content" class="px-4 pb-8 overflow-y-auto" style="max-height: 82vh"></div>
+  </div>
+
+  <!-- ── Floating Action Button ──────────────────────────────────────────── -->
+  <button id="fab" title="Add Entry" aria-label="Add new entry">
+    <span class="material-symbols-outlined" style="font-size:26px">add</span>
+  </button>
+
+  <!-- ── Toast Notification ──────────────────────────────────────────────── -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- App entry point (ES module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
